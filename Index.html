@@ -1,0 +1,73 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car Hub</title>
+<style>
+:root{--bg:#0e1116;--card:#171c24;--line:#262d38;--tx:#e8ecf2;--mut:#8b95a5;--ac:#f0b429}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px system-ui,Tahoma,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
+h1{font-size:20px;margin:0;color:var(--ac)}nav{display:flex;gap:6px;flex-wrap:wrap}
+button,.btn{background:var(--ac);color:#111;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--line)}
+main{max-width:860px;margin:0 auto;padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+input,textarea,select{width:100%;background:#0b0e13;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px;margin:4px 0 10px;font:inherit}
+.m{color:var(--mut);font-size:13px}.pre{white-space:pre-wrap;background:#0b0e13;border-radius:8px;padding:10px;margin:8px 0}
+.pill{background:var(--line);border-radius:99px;padding:2px 10px;font-size:13px}
+</style></head><body>
+<header><h1>Car Hub</h1><nav id="nav"></nav></header><main id="app">...</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const T={ar:{how:"ÙÙÙÙØ© Ø§ÙØ¹ÙÙ",reg:"ØªØ³Ø¬ÙÙ Ø´Ø±ÙÙ",login:"Ø¯Ø®ÙÙ",out:"Ø®Ø±ÙØ¬",cars:"Ø§ÙØ¹Ø±Ø¨ÙØ§Øª",leads:"Ø§ÙØ¹ÙÙØ§Ø¡",proofs:"Ø¥Ø«Ø¨Ø§Øª Ø§ÙÙØ´Ø± Ø§ÙÙÙÙÙ",admin:"ÙÙØ­Ø© Ø§ÙØ¥Ø¯Ø§Ø±Ø©",cmp:"Ø´ÙÙÙ Ø£Ù Ø§ÙØªØ±Ø§Ø­",lang:"EN",
+howt:["Ø®Ø¯ ÙØµÙ Ø§ÙØ¹Ø±Ø¨ÙØ© ÙØ§ÙØ´Ø±Ù Ø¨Ø´ÙÙ ÙØ¨Ø³Ø· Ø¹ÙÙ ÙÙØ³Ø¨ÙÙ.","ÙÙ Ø¨ÙØ³Øª ÙÙ Ø¬Ø±ÙØ¨ ÙØ®ØªÙÙØ ÙÙÙØ¶Ù Ø¬Ø±ÙØ¨ ÙØ®ØµØµ ÙÙÙØ¹ Ø§ÙØ¹Ø±Ø¨ÙØ©.","Ø§ÙØ´Ø± Ø§ÙØ¥Ø¹ÙØ§Ù 3 ÙØ±Ø§Øª ÙÙ Ø§ÙÙÙÙ ÙØ³Ø±Ø¹Ø© Ø§ÙØ¨ÙØ¹.","ØºÙÙØ± Ø§ÙØ¬Ø±ÙØ¨Ø§Øª ÙØµÙØ§ØºØ© Ø§ÙØ¥Ø¹ÙØ§Ù Ø´ÙÙØ© Ø¹Ø´Ø§Ù Ø­Ø³Ø§Ø¨Ù ÙØ§ ÙØªØ¹ÙÙØ´ ÙÙ Ø³Ø¨Ø§Ù.","ÙÙØ§ ØªÙØ§ÙÙ Ø¹ÙÙÙ ÙÙØ§Ø³Ø¨Ø Ø³Ø¬Ù Ø¨ÙØ§ÙØ§ØªÙ ÙÙ Ø§ÙÙÙÙØ¹ ÙÙÙØªÙÙ ÙØ¹Ø§Ù Ø¹ÙÙ ÙØ¹Ø§ÙÙØ©.","Ø¨Ø¹Ø¯ Ø¥ØªÙØ§Ù Ø§ÙØ¨ÙØ¹Ø©Ø ÙÙÙØ³Ù Ø¨ØªØªØ¨Ø¹Øª Ø¹Ù Ø·Ø±ÙÙ Ø§ÙØ³ØªØ§ Ø¨Ø§Ù Ø£Ù ÙÙØ¯Ø§ÙÙÙ ÙØ§Ø´."],
+name:"Ø§ÙØ§Ø³Ù",phone:"Ø±ÙÙ Ø§ÙÙÙØ¨Ø§ÙÙ",city:"Ø§ÙØ¨ÙØ¯ / Ø§ÙÙÙØ·ÙØ©",payout:"Ø±ÙÙ Ø§ÙØ³ØªØ§ Ø¨Ø§Ù Ø£Ù ÙÙØ¯Ø§ÙÙÙ ÙØ§Ø´",email:"Ø§ÙØ¥ÙÙÙÙ",pass:"Ø§ÙØ¨Ø§Ø³ÙØ±Ø¯",send:"Ø¥Ø±Ø³Ø§Ù",
+pend:"Ø­Ø³Ø§Ø¨Ù ÙÙØ¯ Ø§ÙÙØ±Ø§Ø¬Ø¹Ø©. ÙØªÙØ¯Ø± ØªØ´ÙÙ Ø§ÙØ¹Ø±Ø¨ÙØ§Øª Ø¨Ø¹Ø¯ Ø§ÙÙÙØ§ÙÙØ©.",msg:"Ø§ÙØªØ¨ Ø´ÙÙØ§Ù Ø£Ù Ø§ÙØªØ±Ø§Ø­Ù",done:"ØªÙ Ø§ÙØ¥Ø±Ø³Ø§Ù",buyer:"Ø§Ø³Ù Ø§ÙØ¹ÙÙÙ",notes:"ÙÙØ§Ø­Ø¸Ø§Øª",addlead:"Ø³Ø¬ÙÙ Ø¹ÙÙÙ",
+copy:"Ø§ÙØ³Ø® Ø§ÙÙØµ",copied:"Ø§ØªÙØ³Ø®",offer:"ÙØµ Ø§ÙØ¹Ø±Ø¶",price:"Ø§ÙØ³Ø¹Ø±",title:"Ø§ÙØ¹ÙÙØ§Ù",details:"Ø§ÙØªÙØ§ØµÙÙ",add:"Ø¥Ø¶Ø§ÙØ©",approve:"ÙÙØ§ÙÙØ©",
+st:{new:"Ø¬Ø¯ÙØ¯",contacted:"Ø§ØªÙØ§ØµÙÙØ§",inspection:"ÙØ¹Ø§ÙÙØ©",sold:"ØªÙØª Ø§ÙØ¨ÙØ¹Ø©",paid:"ØªÙ Ø§ÙØ¯ÙØ¹"},upload:"Ø§Ø±ÙØ¹ ØµÙØ±Ø© Ø§ÙÙØ´Ø±",choose:"Ø§Ø®ØªØ± Ø¹Ø±Ø¨ÙØ©"},
+en:{how:"How it works",reg:"Partner sign-up",login:"Log in",out:"Log out",cars:"Cars",leads:"Leads",proofs:"Daily posting proof",admin:"Admin",cmp:"Complaint or suggestion",lang:"Ø¹Ø±Ø¨Ù",
+howt:["Take the car description and post it in simple form on Facebook.","Each post in a different group, ideally a group for that car type.","Post the ad about 3 times a day for a faster sale.","Vary groups and wording so your account isn't flagged as spam.","When you find a suitable buyer, add their details here and we arrange an inspection.","After the sale completes, your payout is sent via InstaPay or Vodafone Cash."],
+name:"Name",phone:"Phone",city:"City / area",payout:"InstaPay or Vodafone Cash number",email:"Email",pass:"Password",send:"Send",
+pend:"Your account is under review. You'll see cars after approval.",msg:"Write your complaint or suggestion",done:"Sent",buyer:"Buyer name",notes:"Notes",addlead:"Add buyer",
+copy:"Copy text",copied:"Copied",offer:"Offer text",price:"Price",title:"Title",details:"Details",add:"Add",approve:"Approve",
+st:{new:"New",contacted:"Contacted",inspection:"Inspection booked",sold:"Sold",paid:"Paid"},upload:"Upload posting screenshot",choose:"Choose car"}};
+let L=localStorage.lang||"ar",me=null,sb=supabase.createClient(CFG.URL,CFG.KEY);
+const t=k=>T[L][k],$=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const app=h=>$("#app").innerHTML=h, val=id=>document.getElementById(id).value;
+async function load(){const{data:{user}}=await sb.auth.getUser();me=null;if(user){const{data}=await sb.from("profiles").select("*").eq("id",user.id).single();me=data}
+ document.documentElement.lang=L;document.documentElement.dir=L=="ar"?"rtl":"ltr";
+ $("#nav").innerHTML=[["how",t("how")],["cmp",t("cmp")],...(me?(me.status=="approved"?[["cars",t("cars")],["leads",t("leads")],["proofs",t("proofs")]]:[]):[["reg",t("reg")],["login",t("login")]]),...(me?.role=="admin"?[["admin",t("admin")]]:[])].map(([r,l])=>`<button class="g" onclick="go('${r}')">${l}</button>`).join("")+(me?`<button class="g" onclick="sb.auth.signOut().then(load)">${t("out")}</button>`:"")+`<button class="g" onclick="L=L=='ar'?'en':'ar';localStorage.lang=L;load()">${t("lang")}</button>`;
+ go(R||"how")}
+let R=null;function go(r){R=r;({how,reg,login,cmp,cars,leads,proofs,admin}[r])()}
+function how(){app(`<h2>${t("how")}</h2><div class="card"><ol>${t("howt").map(x=>`<li>${x}</li>`).join("")}</ol></div>`)}
+const f=(id,l,ty="text")=>`<label>${l}</label><input id="${id}" type="${ty}">`;
+function reg(){app(`<h2>${t("reg")}</h2><div class="card">${f("n",t("name"))}${f("p",t("phone"),"tel")}${f("c",t("city"))}${f("po",t("payout"))}${f("e",t("email"),"email")}${f("pw",t("pass"),"password")}<button onclick="doReg()">${t("send")}</button><p id="o" class="m"></p></div>`)}
+async function doReg(){const{data,error}=await sb.auth.signUp({email:val("e"),password:val("pw")});if(error)return $("#o").textContent=error.message;
+ const{error:e2}=await sb.from("profiles").insert({id:data.user.id,name:val("n"),phone:val("p"),city:val("c"),payout:val("po")});if(e2)return $("#o").textContent=e2.message;load()}
+function login(){app(`<h2>${t("login")}</h2><div class="card">${f("e",t("email"),"email")}${f("pw",t("pass"),"password")}<button onclick="doLogin()">${t("login")}</button><p id="o" class="m"></p></div>`)}
+async function doLogin(){const{error}=await sb.auth.signInWithPassword({email:val("e"),password:val("pw")});if(error)return $("#o").textContent=error.message;R=null;load()}
+function cmp(){app(`<h2>${t("cmp")}</h2><div class="card">${f("n",t("name"))}${f("c",t("phone"))}<label>${t("msg")}</label><textarea id="m" rows="5"></textarea><button onclick="doCmp()">${t("send")}</button><p id="o" class="m"></p></div>`)}
+async function doCmp(){const{error}=await sb.from("complaints").insert({name:val("n"),contact:val("c"),message:val("m")});$("#o").textContent=error?error.message:t("done")}
+let CARS=[];async function loadCars(){CARS=(await sb.from("cars").select("*").order("id")).data||[]}
+async function cars(){if(me&&me.status!="approved")return app(`<p>${t("pend")}</p>`);await loadCars();
+ app(CARS.map(c=>`<div class="card"><h3>${esc(c.title)}</h3><b>${esc(c.price)}</b><div class="pre">${esc(c.details)}</div><h4>${t("offer")}</h4><div class="pre" id="of${c.id}">${esc(c.offer_text)}</div><button onclick="cp(${c.id},this)">ð ${t("copy")}</button></div>`).join(""))}
+function cp(id,b){navigator.clipboard.writeText($("#of"+id).textContent);b.textContent="â "+t("copied")}
+async function leads(){await loadCars();const ls=(await sb.from("leads").select("*").order("id",{ascending:false})).data||[];
+ app(`<h2>${t("addlead")}</h2><div class="card"><label>${t("choose")}</label><select id="car">${CARS.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join("")}</select>${f("bn",t("buyer"))}${f("bp",t("phone"),"tel")}${f("bo",t("notes"))}<button onclick="addLead()">${t("send")}</button></div><h2>${t("leads")}</h2>`+ls.map(l=>`<div class="card">${esc(l.buyer_name)} <span class="pill">${t("st")[l.status]}</span></div>`).join(""))}
+async function addLead(){await sb.from("leads").insert({car_id:+val("car"),partner_id:me.id,buyer_name:val("bn"),buyer_phone:val("bp"),notes:val("bo")});leads()}
+async function proofs(){await loadCars();const ps=(await sb.from("proofs").select("*").order("id",{ascending:false}).limit(30)).data||[];
+ app(`<h2>${t("proofs")}</h2><div class="card"><select id="car">${CARS.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join("")}</select><input id="fl" type="file" accept="image/*"><button onclick="upl()">${t("upload")}</button><p id="o" class="m"></p></div>`+ps.map(p=>`<div class="card m">${p.day}</div>`).join(""))}
+async function upl(){const fl=$("#fl").files[0];if(!fl)return;const path=`${me.id}/${Date.now()}-${fl.name.replace(/[^\w.]/g,"_")}`;
+ const u=await sb.storage.from("proofs").upload(path,fl);if(u.error)return $("#o").textContent=u.error.message;
+ await sb.from("proofs").insert({partner_id:me.id,car_id:+val("car"),path});proofs()}
+async function admin(){await loadCars();
+ const[pr,ls,cm,pf]=await Promise.all([sb.from("profiles").select("*").eq("role","partner").order("created_at",{ascending:false}),sb.from("leads").select("*,cars(title),profiles(name)").order("id",{ascending:false}),sb.from("complaints").select("*").order("id",{ascending:false}),sb.from("proofs").select("*,profiles(name)").order("id",{ascending:false}).limit(30)]);
+ const sg={};for(const p of pf.data||[]){const{data}=await sb.storage.from("proofs").createSignedUrl(p.path,3600);sg[p.id]=data?.signedUrl}
+ app(`<h2>${t("admin")}</h2><h3>Partners</h3>`+(pr.data||[]).map(p=>`<div class="card">${esc(p.name)} Â· ${esc(p.phone)} Â· ${esc(p.city)} Â· ${esc(p.payout)} <span class="pill">${esc(p.status)}</span> ${p.status!="approved"?`<button onclick="approve('${p.id}')">${t("approve")}</button>`:""}</div>`).join("")
+ +`<h3>${t("leads")}</h3>`+(ls.data||[]).map(l=>`<div class="card">${esc(l.cars?.title)} Â· ${esc(l.buyer_name)} ${esc(l.buyer_phone)} Â· ${esc(l.profiles?.name)} Â· ${esc(l.notes)}<br><select onchange="setSt(${l.id},this.value)">${Object.keys(t("st")).map(k=>`<option value="${k}" ${k==l.status?"selected":""}>${t("st")[k]}</option>`).join("")}</select><div class="m">"paid" = payout confirmed after sale is paid</div></div>`).join("")
+ +`<h3>${t("proofs")}</h3>`+(pf.data||[]).map(p=>`<div class="card m">${p.day} ${esc(p.profiles?.name)} ${sg[p.id]?`<a href="${sg[p.id]}" target="_blank">open</a>`:""}</div>`).join("")
+ +`<h3>${t("cmp")}</h3>`+(cm.data||[]).map(c=>`<div class="card">${esc(c.name)} ${esc(c.contact)}<div class="pre">${esc(c.message)}</div></div>`).join("")
+ +`<h3>${t("cars")}</h3><div class="card">${f("ct",t("title"))}${f("cpr",t("price"))}<label>${t("details")}</label><textarea id="cd" rows="4"></textarea><label>${t("offer")}</label><textarea id="co" rows="4"></textarea><button onclick="addCar()">${t("add")}</button></div>`+CARS.map(c=>`<div class="card">${esc(c.title)} <button class="g" onclick="delCar(${c.id})">â</button></div>`).join(""))}
+async function approve(id){await sb.from("profiles").update({status:"approved"}).eq("id",id);admin()}
+async function setSt(id,s){await sb.from("leads").update({status:s}).eq("id",id)}
+async function addCar(){await sb.from("cars").insert({title:val("ct"),price:val("cpr")||null,details:val("cd"),offer_text:val("co")});admin()}
+async function delCar(id){await sb.from("cars").delete().eq("id",id);admin()}
+load();
+</script></body></html>
